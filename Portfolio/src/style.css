@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+* { box-sizing: border-box; }
+ 
+    body {
+      margin: 0;
+      font-family: 'Quicksand', sans-serif;
+      transition: background-color 0.4s ease, color 0.4s ease;
+      min-height: 100vh;
+    }
+      /* html.dark body {
+        background-color: #2e2a3d;
+        
+        color: #f1f5f9;
+      } */
+      /* #020617; */
+      html.dark header{
+        background-color: oklch(25.7% 0.09 281.288);
+      }
+    
+      /* lamp */
+      .hanging-lamp {
+        position: absolute;
+        top: -110px;      /* how far above the monitor it hangs */
+        left: 80%;        /* shifts it right of center; try 38% for left instead */
+        transform: translateX(-50%);
+        width: 130px;
+        background: none;
+        border: none;
+        padding: 0;
+        cursor: pointer;
+        --lamp-color: #c8cbed; /* body/wing color -- change this to recolor the lamp */
+      }
+      .hanging-lamp svg {
+        width: 100%;
+        height: auto;
+        overflow: visible;
+      }
+      .lamp-body {
+        fill: var(--lamp-color);
+        transition: fill 0.3s ease;
+      }
+      .lamp-glass {
+        fill: white;
+        transition: fill 0.3s ease;
+      }
+      .lamp-ring {
+        stroke: var(--lamp-color);
+      }
+      /* glow when lit */
+      .hanging-lamp.lit .lamp-glass {
+        fill: #fde68a;
+      }
+      .hanging-lamp.lit .glass-group {
+        filter: drop-shadow(0 0 20px #fde68a);
+      }
+    /* ===== WALL SHELF (sits above the lamp/monitor scene) ===== */
+      .wall-shelf-wrap {
+        max-width: 450px;
+        margin: 0 auto;
+        padding: 0 24px;
+        position: relative;
+        z-index: 1;
+      }
+
+        .fairy-light-wrap {
+        max-width: 700px;
+      }
+      
+      .fairy-lights { display: block; width: 100%; height: 34px; overflow: visible; }
+      .fairy-lights circle {
+        fill: #ffd889;
+        filter: drop-shadow(0 0 2px #ffd889);
+        opacity: 0.55;
+        transition: opacity 0.4s ease, filter 0.4s ease;
+      }
+      /* fairy lights glow brighter once it's dark */
+      html.dark .fairy-lights circle {
+        opacity: 1;
+        filter: drop-shadow(0 0 6px #ffd889);
+      }
+      .shelf-items {
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        gap: 18px;
+        height: 70px;
+        margin-bottom: -2px; /* nudge items to sit right on the board */
+      }
+      .book { border-radius: 2px 4px 4px 2px; }
+    
+      /* cat */
+      .cat {
+        position: relative;
+        width: 90px;
+        height: 100px;
+        --cat-color: #2b2b2b; /* change this to recolor the cat */
+      }
+      .cat svg {
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        overflow: visible; /* lets the sitting cat's tail render past its own box, over the desk */
+      }
+      .cat path, .cat g {
+        fill: var(--cat-color);
+      }
+      .cat-shape {
+        fill: var(--cat-color);
+        stroke: var(--cat-color);
+      }
+      .cat .cat-asleep { display: none; width: 220px; }
+      .cat .cat-awake { display: block; width: 130px; }
+      .cat.awake .cat-asleep { display: block; }
+      .cat.awake .cat-awake { display: none; }
+    
+      /* overlap */
+      .about-row { position: relative; z-index: 2; }
+      .about-desk { position: relative; z-index: 1; }
